@@ -7,7 +7,7 @@ function read() {
   try {return JSON.parse(localStorage.getItem('genou-book-v1')) || {}}
   catch {persistent=false; return {}}
 }
-const record={passed:false,attempts:0,read:[],stars:[],words:[],large:false,vertical:false,...read()}
+const record={passed:false,attempts:0,wrong:[],best:0,read:[],stars:[],words:[],large:false,vertical:false,...read()}
 function save(){
   try{localStorage.setItem('genou-book-v1',JSON.stringify(record))}
   catch{persistent=false;notify('この端末では、記録はこの頁を閉ぢるまでなり。')}

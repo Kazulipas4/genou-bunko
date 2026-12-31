@@ -90,3 +90,8 @@ header{height:72px;padding:0 5vw}.brand{font-size:1.22rem;gap:.45em}.tools{gap:.
 }
 @media(max-width:385px){.answers{gap:9px}.answer strong{font-size:1rem;letter-spacing:0}.sill{font-size:.8rem}.tools{gap:.6rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:760px){
+.gate .exam:not(.verdict):before{content:'';position:absolute;inset:-32px 0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,#050f1bc9 0%,#07132454 44%,transparent 72%)}
+.word.long{max-width:85%}
+}
+@media(max-height:680px) and (max-width:760px){.gate main{padding-top:1rem;padding-bottom:80px}.word,.word.long{margin:20px auto}.answers{margin:24px auto}.sill{bottom:24px}}
