@@ -231,9 +231,10 @@ function expert(i,score){
    focusTop();return
  }
  const [n,term,clue,kana,why]=r
- $('#view').innerHTML=`<div class="training task reveal"><div class="over"><button class="link" data-end>稽古を終へる</button><span>奥伝　${i+1} ／ 10</span><span>正解 ${score}</span></div>
+ $('#view').innerHTML=`<div class="training task reveal"><div class="over"><button class="link" data-end>稽古を終へる</button><span>奥伝　${i+1} ／ 10</span><span id="points">正解 ${score}</span></div>
  <h1>${term}</h1><div id="judge" aria-live="polite"><p>${clue}</p><form><input id="kana" required aria-label="古訓を仮名で記す" autocomplete="off" placeholder="仮名にて記せ" maxlength="45"><button class="primary">判ずる</button></form><button id="pass" class="link">答を見る</button></div></div>`
  const evaluate=ok=>{
+  $('#points').textContent='正解 '+(score+Number(ok))
   $('#judge').innerHTML=`<h2>${ok?'正解':'不正解'}　${kana}</h2><p>${why}</p><a class="citation" href="https://manyo-hyakka.pref.nara.jp/db/detail?cls=db_manyo&pkey=${n}" target="_blank" rel="noopener">万葉百科　第${n}番歌</a><button id="advance" class="primary">${i===9?'結果を見る':'次の問へ'}</button>`
   $('#advance').onclick=()=>expert(i+1,score+Number(ok))
   $('#advance').focus()
